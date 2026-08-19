@@ -179,12 +179,15 @@ Script: `scratchpad/bench_tps.py` (streaming con `stream_options.include_usage`,
   `.github/workflows/ci.yml` (typecheck+package en push/PR) y
   `.github/workflows/release.yml` (al taggear `v*`: GH Release con el VSIX + publica a
   Open VSX si existe secret `OVSX_PAT` y a VS Marketplace si existe `VSCE_PAT`).
-- Git inicializado (rama `main`, commit inicial). **Pendiente de push** — el token de
-  `gh` del usuario estaba caducado (`gh auth login` y luego crear repo + push).
-- Pasos restantes del usuario: (1) `gh auth login`; (2) `gh repo create abxda/zero-agent-vscode --public --source . --push`;
-  (3) reclamar namespace `abxda` en open-vsx.org (login GitHub) y crear token → secret `OVSX_PAT`;
-  (4) publisher `abxda` en marketplace.visualstudio.com/manage + PAT de Azure DevOps → secret `VSCE_PAT`;
-  (5) `git tag v0.1.0 && git push --tags`.
+- ✅ **Publicado en GitHub** (2026-08-19): repo público
+  https://github.com/abxda/zero-agent-vscode, rama `main`, tag `v0.1.0`, workflow de
+  release en verde → **Release v0.1.0 con `zero-agent-0.1.0.vsix` adjunto**.
+  (Nota gh: hizo falta `gh auth refresh -s workflow` para poder subir `.github/workflows/`.)
+- Pasos restantes (opcionales, para marketplaces):
+  (1) Open VSX: login GitHub en open-vsx.org, reclamar namespace `abxda`, crear token
+      → secret `OVSX_PAT` en el repo; re-taggear o relanzar el workflow.
+  (2) VS Marketplace: crear publisher `abxda` en marketplace.visualstudio.com/manage,
+      PAT de Azure DevOps (scope Marketplace→Manage) → secret `VSCE_PAT`.
 
 ## 8b. Publicación (análisis previo)
 
