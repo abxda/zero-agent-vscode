@@ -1,0 +1,396 @@
+{
+  "name": "zero-agent",
+  "displayName": "Zero Agent",
+  "description": "Copilot-style AI coding agent for VS Code that runs on YOUR model \u2014 vLLM, Ollama, or any OpenAI-compatible endpoint \u2014 powered by the Zero harness (ACP).",
+  "version": "0.1.0",
+  "publisher": "abxda",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ai",
+    "agent",
+    "copilot",
+    "zero",
+    "vllm",
+    "qwen",
+    "acp"
+  ],
+  "icon": "resources/icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "zero-copilot",
+          "title": "Zero",
+          "icon": "resources/zero.svg"
+        }
+      ]
+    },
+    "views": {
+      "zero-copilot": [
+        {
+          "type": "webview",
+          "id": "zero.chatView",
+          "name": "Chat",
+          "icon": "resources/zero.svg",
+          "contextualTitle": "Zero Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "zero.openChat",
+        "title": "Zero: Open Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "zero.newChat",
+        "title": "Zero: New Chat",
+        "icon": "$(add)"
+      },
+      {
+        "command": "zero.history",
+        "title": "Zero: Open Previous Session",
+        "icon": "$(history)"
+      },
+      {
+        "command": "zero.selectModel",
+        "title": "Zero: Select Model",
+        "icon": "$(server-process)"
+      },
+      {
+        "command": "zero.selectMode",
+        "title": "Zero: Select Permission Mode",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zero.selectProvider",
+        "title": "Zero: Select Provider"
+      },
+      {
+        "command": "zero.configureProvider",
+        "title": "Zero: Add OpenAI-compatible Provider (vLLM, Ollama\u2026)"
+      },
+      {
+        "command": "zero.cancel",
+        "title": "Zero: Stop Current Turn",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "zero.restart",
+        "title": "Zero: Restart Agent"
+      },
+      {
+        "command": "zero.explainSelection",
+        "title": "Zero: Explain Selection"
+      },
+      {
+        "command": "zero.fixSelection",
+        "title": "Zero: Fix Selection"
+      },
+      {
+        "command": "zero.testsForSelection",
+        "title": "Zero: Generate Tests for Selection"
+      },
+      {
+        "command": "zero.addSelectionToChat",
+        "title": "Zero: Add Selection to Chat"
+      },
+      {
+        "command": "zero.addFileToChat",
+        "title": "Zero: Add File to Chat"
+      },
+      {
+        "command": "zero.inlineChat",
+        "title": "Zero: Inline Chat (ask about selection)"
+      },
+      {
+        "command": "zero.showChanges",
+        "title": "Zero: Show Changes from Last Turn",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "zero.undoChanges",
+        "title": "Zero: Undo Changes from Last Turn"
+      },
+      {
+        "command": "zero.openDiff",
+        "title": "Zero: Open Diff for File"
+      },
+      {
+        "command": "zero.doctor",
+        "title": "Zero: Run Doctor"
+      },
+      {
+        "command": "zero.refreshVllm",
+        "title": "Zero: Refresh vLLM Models / Provider",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "zero.installZero",
+        "title": "Zero: Install Pinned Zero (download)"
+      },
+      {
+        "command": "zero.installZeroFromFile",
+        "title": "Zero: Install Zero from File (offline)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "zero.newChat",
+          "when": "view == zero.chatView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zero.history",
+          "when": "view == zero.chatView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "zero.showChanges",
+          "when": "view == zero.chatView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "zero.selectModel",
+          "when": "view == zero.chatView",
+          "group": "1_config@1"
+        },
+        {
+          "command": "zero.selectMode",
+          "when": "view == zero.chatView",
+          "group": "1_config@2"
+        },
+        {
+          "command": "zero.selectProvider",
+          "when": "view == zero.chatView",
+          "group": "1_config@3"
+        },
+        {
+          "command": "zero.configureProvider",
+          "when": "view == zero.chatView",
+          "group": "1_config@4"
+        },
+        {
+          "command": "zero.restart",
+          "when": "view == zero.chatView",
+          "group": "2_misc@1"
+        },
+        {
+          "command": "zero.doctor",
+          "when": "view == zero.chatView",
+          "group": "2_misc@2"
+        },
+        {
+          "command": "zero.refreshVllm",
+          "when": "view == zero.chatView",
+          "group": "1_config@0"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "zero.editorSubmenu",
+          "group": "0_zero@1"
+        }
+      ],
+      "zero.editorSubmenu": [
+        {
+          "command": "zero.explainSelection",
+          "when": "editorHasSelection",
+          "group": "1@1"
+        },
+        {
+          "command": "zero.fixSelection",
+          "when": "editorHasSelection",
+          "group": "1@2"
+        },
+        {
+          "command": "zero.testsForSelection",
+          "when": "editorHasSelection",
+          "group": "1@3"
+        },
+        {
+          "command": "zero.inlineChat",
+          "group": "1@4"
+        },
+        {
+          "command": "zero.addSelectionToChat",
+          "when": "editorHasSelection",
+          "group": "2@1"
+        },
+        {
+          "command": "zero.addFileToChat",
+          "group": "2@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zero.addFileToChat",
+          "group": "zero@1"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "zero.editorSubmenu",
+        "label": "Zero"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "zero.openChat",
+        "key": "ctrl+alt+z",
+        "mac": "cmd+alt+z"
+      },
+      {
+        "command": "zero.inlineChat",
+        "key": "ctrl+alt+i",
+        "mac": "cmd+alt+i",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "zero.addSelectionToChat",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "zero.cancel",
+        "key": "escape",
+        "when": "zero.turnRunning && focusedView == zero.chatView"
+      }
+    ],
+    "configuration": {
+      "title": "Zero Copilot",
+      "properties": {
+        "zero.path": {
+          "type": "string",
+          "default": "zero",
+          "description": "Path to the `zero` binary. Default 'zero' = auto: the extension-managed pinned binary if installed, else ~/.local/bin, ~/go/bin, /usr/local/bin, PATH. Set an explicit path to always use your own build."
+        },
+        "zero.env": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Extra environment variables passed to the zero process (e.g. API key variables)."
+        },
+        "zero.defaultMode": {
+          "type": "string",
+          "default": "ask",
+          "description": "Permission mode applied when a session starts. 'ask' mirrors Zero's interactive TUI and exposes write_file/edit_file/apply_patch to the model; 'auto' hides them until the model calls request_permissions.",
+          "enum": [
+            "",
+            "auto",
+            "ask",
+            "plan"
+          ],
+          "enumDescriptions": [
+            "Keep Zero's default for the surface (auto)",
+            "Auto: run safe tools automatically; write tools are hidden until the model requests write permissions; shell asks",
+            "Ask (recommended, matches Zero's TUI): all tools visible; every state-changing tool asks for permission (you can 'Allow for this session')",
+            "Plan: read-only planning, write/shell tools hidden"
+          ]
+        },
+        "zero.showThinking": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the model's reasoning/thinking stream in the chat."
+        },
+        "zero.autoAttachSelection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically attach the active editor selection as context when sending a message."
+        },
+        "zero.autoOpenDiff": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically open a diff editor when the agent edits a file."
+        },
+        "zero.systemHint": {
+          "type": "string",
+          "default": "",
+          "description": "Extra instructions prepended to every prompt (e.g. 'Answer in Spanish')."
+        },
+        "zero.vllm.baseUrl": {
+          "type": "string",
+          "default": "http://10.152.11.81:11704/v1",
+          "description": "Base URL (OpenAI-compatible, ending in /v1) of the vLLM server. On startup the extension queries {baseUrl}/models, creates/updates the Zero provider profile and lets you switch between the served models."
+        },
+        "zero.vllm.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key for the vLLM server (leave empty if it runs without --api-key)."
+        },
+        "zero.vllm.model": {
+          "type": "string",
+          "default": "",
+          "description": "Preferred vLLM model id. Empty = first model served by /v1/models. Updated automatically when you pick a model in the chat."
+        },
+        "zero.vllm.profileName": {
+          "type": "string",
+          "default": "vllm",
+          "description": "Name of the Zero provider profile managed by this extension for the vLLM server."
+        },
+        "zero.vllm.autoActivate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Make the vLLM profile the active Zero provider when it is reachable (unless you explicitly chose another provider with 'Zero: Select Provider')."
+        },
+        "zero.copilotInstructions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Reuse GitHub Copilot customization files: .github/copilot-instructions.md, .github/instructions/*.instructions.md (with applyTo globs) are prepended to each message; .github/prompts/*.prompt.md become /slash commands."
+        },
+        "zero.downloadRegistry": {
+          "type": "string",
+          "default": "https://registry.npmjs.org",
+          "description": "npm-compatible registry used to download the pinned zero binary (point at your Artifactory/Nexus mirror in restricted networks). Offline alternative: 'Zero: Install Zero from File'."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit -p .",
+    "package": "node esbuild.js --production && vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.96.0",
+    "@vscode/codicons": "^0.0.46-24",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "marked": "^15.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abxda/zero-agent-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abxda/zero-agent-vscode/issues"
+  },
+  "homepage": "https://github.com/abxda/zero-agent-vscode#readme",
+  "author": "Abel Coronado (abxda)",
+  "galleryBanner": {
+    "color": "#1e222a",
+    "theme": "dark"
+  }
+}

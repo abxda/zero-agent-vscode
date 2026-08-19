@@ -1,0 +1,1 @@
+require('esbuild').build({ entryPoints: ['src/test/suite.ts'], bundle: true, format: 'cjs', platform: 'node', outfile: 'dist/test/suite.js', external: ['vscode'], logLevel: 'info' }).catch(() => process.exit(1));
