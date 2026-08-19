@@ -158,7 +158,35 @@ Código en `/mnt/data/QWEN/zero-vscode` (instalado como `abxda.zero-agent`).
 | `ollama-local` | localhost:11434/v1 | qwen3:8b | pruebas UI (débil en tool use) |
 | `mock` | 127.0.0.1:18999/v1 | mock-agent | tests deterministas |
 
-## 8. Publicación (analizado, no ejecutado)
+## 7b. Rendimiento medido del vLLM (H100, qwen3-27b-fp8, 2026-08-19)
+
+| Métrica | Valor |
+|---|---|
+| Decodificación, 1 stream | **~78 tok/s** (estable en corridas de 512 tokens) |
+| TTFT prompt corto | ~0.08 s |
+| Prefill (prompt 7.7k tokens) | ~9,700 tok/s → TTFT 0.8 s |
+| 4 streams concurrentes | ~72 tok/s cada uno → **278 tok/s agregado** |
+| 8 streams concurrentes | ~69 tok/s cada uno, agregado ~218 tok/s con TTFT ~5.7 s (encolado de prefill) |
+
+Script: `scratchpad/bench_tps.py` (streaming con `stream_options.include_usage`,
+`enable_thinking:false`). Para uso agéntico (prompts ~8k) el turno típico arranca en <1 s.
+
+## 8. Publicación — repo preparado (2026-08-19)
+
+- Renombrado a **Zero Agent** (`abxda.zero-agent`) — "Copilot" es marca de GitHub/MS.
+- `package.json`: publisher `abxda`, repository `https://github.com/abxda/zero-agent-vscode`.
+- Añadidos: `LICENSE` (MIT, Abel Coronado), `CHANGELOG.md`,
+  `.github/workflows/ci.yml` (typecheck+package en push/PR) y
+  `.github/workflows/release.yml` (al taggear `v*`: GH Release con el VSIX + publica a
+  Open VSX si existe secret `OVSX_PAT` y a VS Marketplace si existe `VSCE_PAT`).
+- Git inicializado (rama `main`, commit inicial). **Pendiente de push** — el token de
+  `gh` del usuario estaba caducado (`gh auth login` y luego crear repo + push).
+- Pasos restantes del usuario: (1) `gh auth login`; (2) `gh repo create abxda/zero-agent-vscode --public --source . --push`;
+  (3) reclamar namespace `abxda` en open-vsx.org (login GitHub) y crear token → secret `OVSX_PAT`;
+  (4) publisher `abxda` en marketplace.visualstudio.com/manage + PAT de Azure DevOps → secret `VSCE_PAT`;
+  (5) `git tag v0.1.0 && git push --tags`.
+
+## 8b. Publicación (análisis previo)
 
 - GitHub Releases del `.vsix` (inmediato) / **Open VSX** (login GitHub `abxda`, namespace +
   `npx ovsx publish`) / **VS Code Marketplace** (requiere publisher en Azure DevOps + PAT,
@@ -170,7 +198,7 @@ Código en `/mnt/data/QWEN/zero-vscode` (instalado como `abxda.zero-agent`).
 ## 9. Pendientes
 
 - [x] ~~Servidor: tool-call-parser~~ **corregido y validado end-to-end el 2026-08-19**.
-- [ ] Decidir nombre publicable y preparar repo GitHub (`abxda`), LICENSE, CI de publicación.
+- [x] ~~Nombre publicable + repo~~ **hecho**: Zero Agent, git listo; falta solo push + tokens (ver §8).
 - [ ] Posible: VSIX por plataforma con binario embebido (offline empresarial total).
 - [ ] Posible: subir el pin de Zero cuando salga versión nueva (re-testear antes).
 
